@@ -1,11 +1,12 @@
 [project]
 name = "dynamic-visualization"
 version = "0.1.0"
-description = "Data visualization project using car fuel efficiency data"
+description = "Analysis of vehicle fuel economy using four visualization techniques"
 requires-python = ">=3.11"
 dependencies = [
-    "pandas",
-    "matplotlib",
-    "seaborn",
-    "notebook",
+    "pandas>=2.2",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "notebook>=7.0",
+    "ipykernel>=6.0",
 ]
