@@ -1,0 +1,39 @@
+name: Execute Visualization Notebook
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "data_visualization_project.ipynb"
+      - "mpg.csv"
+      - "pyproject.toml"
+
+permissions:
+  contents: write
+
+jobs:
+  execute-notebook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+      - name: Set up Python
+        run: uv python install 3.11
+      - name: Resolve and install dependencies
+        run: |
+          uv lock
+          uv sync --python 3.11
+      - name: Run notebook with all charts
+        run: |
+          uv run python -m jupyter nbconvert --to notebook --execute --inplace data_visualization_project.ipynb --ExecutePreprocessor.timeout=300
+      - name: Commit executed notebook and dependency lock
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add uv.lock data_visualization_project.ipynb
+          if ! git diff --cached --quiet; then
+            git commit -m "Save executed notebook charts and uv dependency lock"
+            git push
+          fi
