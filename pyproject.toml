@@ -1,0 +1,11 @@
+[project]
+name = "dynamic-visualization"
+version = "0.1.0"
+description = "Data visualization project using car fuel efficiency data"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "notebook",
+]
